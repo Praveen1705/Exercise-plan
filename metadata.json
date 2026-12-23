@@ -1,0 +1,6 @@
+{
+  "name": "Verve Daily",
+  "description": "Personal fitness journey tracker with daily workout plans, macro checks, vegetarian/eggetarian and eating-out food suggestions, meal prep planner, and conditional supplement guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal fitness targets, flexitarian diet settings, and supplement context factors for a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "calorieTarget": {
+          "type": "number"
+        },
+        "proteinTarget": {
+          "type": "number"
+        },
+        "carbsTarget": {
+          "type": "number"
+        },
+        "fatTarget": {
+          "type": "number"
+        },
+        "waterTargetLiters": {
+          "type": "number"
+        },
+        "dietMode": {
+          "type": "string",
+          "enum": ["veg_eggs_flex", "veg_only", "eggetarian"]
+        },
+        "goalType": {
+          "type": "string",
+          "enum": ["recomp", "fat_loss", "lean_bulk"]
+        },
+        "lowSunExposure": {
+          "type": "boolean"
+        },
+        "highTrainingVolume": {
+          "type": "boolean"
+        },
+        "poorSleepRecently": {
+          "type": "boolean"
+        },
+        "crampingOrHeavySweat": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "calorieTarget",
+        "proteinTarget",
+        "carbsTarget",
+        "fatTarget",
+        "waterTargetLiters",
+        "dietMode",
+        "goalType",
+        "lowSunExposure",
+        "highTrainingVolume",
+        "poorSleepRecently",
+        "crampingOrHeavySweat",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily workout completion, hydration, steps, and taken supplements keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "minLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "completedExerciseIds": {
+          "type": "array"
+        },
+        "takenSupplementIds": {
+          "type": "array"
+        },
+        "waterLiters": {
+          "type": "number"
+        },
+        "stepsCount": {
+          "type": "number"
+        },
+        "workoutNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "workoutCompleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "dateKey",
+        "completedExerciseIds",
+        "takenSupplementIds",
+        "waterLiters",
+        "stepsCount",
+        "workoutNotes",
+        "workoutCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealEntry": {
+      "title": "MealEntry",
+      "description": "Single logged meal item with macro breakdown and dietary source tag.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "minLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "mealSlot": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "snack"]
+        },
+        "dietTag": {
+          "type": "string",
+          "enum": ["veg", "eggs", "non_veg_outside"]
+        },
+        "calories": {
+          "type": "number"
+        },
+        "protein": {
+          "type": "number"
+        },
+        "carbs": {
+          "type": "number"
+        },
+        "fat": {
+          "type": "number"
+        },
+        "servings": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "dateKey",
+        "name",
+        "mealSlot",
+        "dietTag",
+        "calories",
+        "protein",
+        "carbs",
+        "fat",
+        "servings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomExercise": {
+      "title": "CustomExercise",
+      "description": "User-added exercise or strength progression record assigned to a weekday.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dayIndex": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "muscleGroup": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sets": {
+          "type": "number"
+        },
+        "reps": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "restSeconds": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "dayIndex",
+        "name",
+        "muscleGroup",
+        "sets",
+        "reps",
+        "weightKg",
+        "restSeconds",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrepTask": {
+      "title": "PrepTask",
+      "description": "Weekly batch meal prep step or grocery shopping checklist item.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["prep_batch", "grocery"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "quantity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "dietTag": {
+          "type": "string",
+          "enum": ["veg", "eggs", "pantry"]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "category",
+        "title",
+        "quantity",
+        "dietTag",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated fitness profile, macro targets, and supplement context flags."
+    },
+    "/users/{userId}/dailyLogs/{dateId}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Owner-isolated daily workout completion, hydration, steps, and supplement check-offs."
+    },
+    "/users/{userId}/mealEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/MealEntry" },
+      "description": "Owner-isolated daily food log entries with macro counts and flexitarian diet tags."
+    },
+    "/users/{userId}/customExercises/{exerciseId}": {
+      "schema": { "$ref": "#/entities/CustomExercise" },
+      "description": "Owner-isolated custom exercises added to weekly workout days."
+    },
+    "/users/{userId}/prepTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/PrepTask" },
+      "description": "Owner-isolated meal prep batch checklist and grocery list items."
+    }
+  }
+}
